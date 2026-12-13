@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import Any
 
 
-def format_markdown(
+def save_markdown(
     summary: str,
     keywords: list[str],
     quizzes: list[dict[str, Any]],
