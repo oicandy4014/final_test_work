@@ -7,6 +7,17 @@ from src.keyword_extractor import extract_keywords
 from src.quiz_generator import generate_quizzes
 from src.formatter import save_markdown
 
+def unique_path(path: str) -> str:
+    """파일이 이미 있으면 _1, _2 ... 를 붙여 덮어쓰지 않는 경로를 반환한다."""
+    p = Path(path)
+    if not p.exists():
+        return str(p)
+    n = 1
+    while True:
+        candidate = p.with_name(f"{p.stem}_{n}{p.suffix}")
+        if not candidate.exists():
+            return str(candidate)
+        n += 1
 
 def main():
     """
@@ -24,9 +35,9 @@ def main():
     )
 
     parser.add_argument(
-        "-o", "--output",
-        default="outputs/sample_result.md",
-        help="결과 Markdown 파일 경로"
+    "-o", "--output",
+    default=None,
+    help="결과 Markdown 파일 경로 (기본: outputs/result.md, 있으면 번호 추가)"
     )
 
     parser.add_argument(
@@ -101,7 +112,7 @@ def main():
         summary=summary,
         keywords=keywords,
         quizzes=quizzes,
-        output_path=args.output,
+        output_path=args.output or unique_path("outputs/result.md"),
         title=title
     )
 
